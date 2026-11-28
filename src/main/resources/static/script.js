@@ -146,7 +146,7 @@ async function request(url, method = "GET") {
     updateButton.disabled = true;
     const originalText = updateButton.textContent;
     if (method === "POST") {
-        updateButton.textContent = "Updating...";
+        updateButton.textContent = "Fetching...";
     }
 
     try {
