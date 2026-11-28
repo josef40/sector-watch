@@ -3,9 +3,7 @@ const chartsContainer = document.getElementById("charts");
 const updateButton = document.getElementById("updateButton");
 const lastDateEl = document.getElementById("lastDate");
 const candleCountSelect = document.getElementById("candleCount");
-const columnCountSelect = document.getElementById("columnCount");
 const CANDLE_COUNT_STORAGE_KEY = "sectorWatch.candleCount";
-const COLUMN_COUNT_STORAGE_KEY = "sectorWatch.columnCount";
 
 const SECTORS = [
     {
@@ -85,30 +83,6 @@ function saveCandleCount() {
     } catch {
         // Ignore storage errors
     }
-}
-
-function loadSavedColumnCount() {
-    try {
-        const saved = localStorage.getItem(COLUMN_COUNT_STORAGE_KEY);
-        if (saved && Array.from(columnCountSelect.options).some((opt) => opt.value === saved)) {
-            columnCountSelect.value = saved;
-        }
-    } catch {
-        // Ignore storage errors
-    }
-}
-
-function saveColumnCount() {
-    try {
-        localStorage.setItem(COLUMN_COUNT_STORAGE_KEY, columnCountSelect.value);
-    } catch {
-        // Ignore storage errors
-    }
-}
-
-function applyColumnCount() {
-    const cols = Number(columnCountSelect.value) || 4;
-    chartsContainer.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
 }
 
 function renderDescriptions() {
@@ -258,17 +232,10 @@ candleCountSelect.addEventListener("change", () => {
     render(lastData);
 });
 
-columnCountSelect.addEventListener("change", () => {
-    saveColumnCount();
-    applyColumnCount();
-});
-
 updateButton.addEventListener("click", () => request("/prices/update", "POST"));
 
 // Render descriptions and empty cards immediately, then load candle data
 loadSavedCandleCount();
-loadSavedColumnCount();
-applyColumnCount();
 renderDescriptions();
 SECTORS.forEach(ensureCard);
 request("/prices");
