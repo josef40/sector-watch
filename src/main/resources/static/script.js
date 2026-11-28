@@ -117,6 +117,8 @@ function getOrCreateChart(sector) {
     const container = ensureCard(sector);
     const chart = LightweightCharts.createChart(container, {
         autoSize: true,
+        handleScroll: false,
+        handleScale: false,
         layout: {
             background: { color: "#1e293b" },
             textColor: "#94a3b8",
