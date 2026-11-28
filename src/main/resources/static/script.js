@@ -101,15 +101,20 @@ function getOrCreateChart(sector) {
             fontFamily: "Inter, sans-serif"
         },
         grid: {
-            vertLines: { color: "#334155" },
-            horzLines: { color: "#334155" }
+            vertLines: { visible: false },
+            horzLines: { visible: false }
         },
         rightPriceScale: {
-            borderColor: "#334155"
+            borderColor: "#334155",
+            scaleMargins: {
+                top: 0.2,
+                bottom: 0.2
+            }
         },
         timeScale: {
             borderColor: "#334155",
-            timeVisible: false
+            timeVisible: false,
+            rightOffset: 12
         },
         crosshair: {
             mode: LightweightCharts.CrosshairMode.Normal
@@ -121,7 +126,8 @@ function getOrCreateChart(sector) {
         downColor: "#ef4444",
         borderVisible: false,
         wickUpColor: "#22c55e",
-        wickDownColor: "#ef4444"
+        wickDownColor: "#ef4444",
+        priceLineVisible: false
     });
 
     chartInstances[sector.symbol] = { chart, series };
@@ -147,7 +153,12 @@ function render(data) {
             }
         }
         series.setData(candles);
-        chart.timeScale().fitContent();
+        if (candles.length > 0) {
+            chart.timeScale().setVisibleLogicalRange({
+                from: -5,
+                to: candles.length + 12
+            });
+        }
     });
 
     lastDateEl.textContent = latestDate
