@@ -1,6 +1,8 @@
 const chartsContainer = document.getElementById("charts");
 const updateButton = document.getElementById("updateButton");
 const lastDateEl = document.getElementById("lastDate");
+const candleCountSelect = document.getElementById("candleCount");
+const CANDLE_COUNT_STORAGE_KEY = "sectorWatch.candleCount";
 
 const SECTORS = [
     {
@@ -61,6 +63,26 @@ const SECTORS = [
 ];
 
 const chartInstances = {};
+let lastData = {};
+
+function loadSavedCandleCount() {
+    try {
+        const saved = localStorage.getItem(CANDLE_COUNT_STORAGE_KEY);
+        if (saved && Array.from(candleCountSelect.options).some((opt) => opt.value === saved)) {
+            candleCountSelect.value = saved;
+        }
+    } catch {
+        // Ignore storage errors
+    }
+}
+
+function saveCandleCount() {
+    try {
+        localStorage.setItem(CANDLE_COUNT_STORAGE_KEY, candleCountSelect.value);
+    } catch {
+        // Ignore storage errors
+    }
+}
 
 function ensureCard(sector) {
     let box = document.getElementById(`chart-${sector.symbol}`);
@@ -135,11 +157,14 @@ function getOrCreateChart(sector) {
 }
 
 function render(data) {
+    lastData = data;
+    const limit = Number(candleCountSelect.value) || 100;
     let latestDate = null;
 
     SECTORS.forEach((sector) => {
         const { chart, series } = getOrCreateChart(sector);
-        const candles = (data[sector.symbol] ?? []).map((c) => ({
+        const allCandles = data[sector.symbol] ?? [];
+        const candles = allCandles.slice(-limit).map((c) => ({
             time: c.time,
             open: Number(c.open),
             high: Number(c.high),
@@ -154,9 +179,11 @@ function render(data) {
         }
         series.setData(candles);
         if (candles.length > 0) {
+            const leftPad = Math.max(1, Math.round(candles.length * 0.03));
+            const rightPad = Math.max(2, Math.round(candles.length * 0.06));
             chart.timeScale().setVisibleLogicalRange({
-                from: -5,
-                to: candles.length + 12
+                from: -leftPad,
+                to: candles.length + rightPad
             });
         }
     });
@@ -187,8 +214,14 @@ async function request(url, method = "GET") {
     }
 }
 
+candleCountSelect.addEventListener("change", () => {
+    saveCandleCount();
+    render(lastData);
+});
+
 updateButton.addEventListener("click", () => request("/prices/update", "POST"));
 
 // Render empty cards with descriptions immediately, then load candle data
+loadSavedCandleCount();
 SECTORS.forEach(ensureCard);
 request("/prices");
