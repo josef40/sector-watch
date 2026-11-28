@@ -155,15 +155,14 @@ function getOrCreateChart(sector) {
             horzLines: { visible: false }
         },
         rightPriceScale: {
-            borderColor: "#334155",
+            visible: false,
             scaleMargins: {
                 top: 0.2,
                 bottom: 0.2
             }
         },
         timeScale: {
-            borderColor: "#334155",
-            timeVisible: false,
+            visible: false,
             rightOffset: 12
         },
         crosshair: {
