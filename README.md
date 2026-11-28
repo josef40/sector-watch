@@ -1,6 +1,6 @@
 # 📊 Sector Watch
 
-...
+A Spring Boot app that tracks the daily price action of the 11 major sectors.
 
 ## 🧬 Architecture
 * **Frontend:** HTML, CSS, JavaScript
