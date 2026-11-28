@@ -1,4 +1,4 @@
-const descriptionsContainer = document.getElementById("descriptions");
+const descriptionsContainer = document.getElementById("descriptionsList");
 const chartsContainer = document.getElementById("charts");
 const updateButton = document.getElementById("updateButton");
 const lastDateEl = document.getElementById("lastDate");
