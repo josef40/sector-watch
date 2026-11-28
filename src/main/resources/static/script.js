@@ -1,3 +1,4 @@
+const descriptionsContainer = document.getElementById("descriptions");
 const chartsContainer = document.getElementById("charts");
 const updateButton = document.getElementById("updateButton");
 const lastDateEl = document.getElementById("lastDate");
@@ -110,6 +111,21 @@ function applyColumnCount() {
     chartsContainer.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
 }
 
+function renderDescriptions() {
+    descriptionsContainer.replaceChildren(
+        ...SECTORS.map((sector) => {
+            const p = document.createElement("p");
+            p.className = "description-item";
+
+            const label = document.createElement("strong");
+            label.textContent = `${sector.symbol} (${sector.name}): `;
+
+            p.append(label, document.createTextNode(sector.description));
+            return p;
+        })
+    );
+}
+
 function ensureCard(sector) {
     let box = document.getElementById(`chart-${sector.symbol}`);
     if (box) {
@@ -122,15 +138,11 @@ function ensureCard(sector) {
     const title = document.createElement("h2");
     title.textContent = `${sector.symbol} — ${sector.name}`;
 
-    const desc = document.createElement("p");
-    desc.className = "sector-description";
-    desc.textContent = sector.description;
-
     box = document.createElement("div");
     box.className = "chart-box";
     box.id = `chart-${sector.symbol}`;
 
-    card.append(title, desc, box);
+    card.append(title, box);
     chartsContainer.appendChild(card);
     return box;
 }
@@ -253,9 +265,10 @@ columnCountSelect.addEventListener("change", () => {
 
 updateButton.addEventListener("click", () => request("/prices/update", "POST"));
 
-// Render empty cards with descriptions immediately, then load candle data
+// Render descriptions and empty cards immediately, then load candle data
 loadSavedCandleCount();
 loadSavedColumnCount();
 applyColumnCount();
+renderDescriptions();
 SECTORS.forEach(ensureCard);
 request("/prices");

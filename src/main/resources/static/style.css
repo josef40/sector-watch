@@ -105,6 +105,29 @@ button:focus-visible {
     outline-offset: 3px;
 }
 
+#descriptions {
+    width: 100%;
+    max-width: 44rem;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    padding: 1rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.description-item {
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: var(--muted);
+}
+
+.description-item strong {
+    color: var(--color);
+    font-weight: 600;
+}
+
 #charts {
     width: 100%;
     max-width: 90rem;
@@ -126,13 +149,6 @@ button:focus-visible {
 .chart-card h2 {
     font-size: 1rem;
     font-weight: 600;
-}
-
-.sector-description {
-    font-size: 0.85rem;
-    line-height: 1.4;
-    color: var(--muted);
-    min-height: 2.4em;
 }
 
 .chart-box {
