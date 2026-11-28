@@ -29,7 +29,7 @@ public class AppService {
     public static final List<String> SYMBOLS = List.of(
             "XLK", "XLC", "XLV", "XLY", "XLP", "XLF", "XLRE", "XLE", "XLB", "XLU", "XLI");
     private static final ZoneId NEW_YORK = ZoneId.of("America/New_York");
-    private static final int TARGET_CANDLES = 100;
+    private static final int TARGET_CANDLES = 200;
     private static final int UPDATE_OUTPUT_SIZE = 30;
 
     record TimeSeries(List<Bar> values, String message) {
@@ -62,7 +62,8 @@ public class AppService {
         return result;
     }
 
-    // fetch newest days for each symbol, skipping if we already have the last closed day
+    // fetch newest days for each symbol, skipping if we already have the last
+    // closed day
     public void update() {
         LocalDate lastClosed = lastClosedDay();
         for (String symbol : SYMBOLS) {
@@ -85,7 +86,8 @@ public class AppService {
             LocalDate endDate = repo.findTopBySymbolOrderByTradeDateAsc(symbol)
                     .map(c -> c.getTradeDate().minusDays(1))
                     .orElse(null);
-            // add 1 when fetching latest in case today's unclosed bar is returned and skipped
+            // add 1 when fetching latest in case today's unclosed bar is returned and
+            // skipped
             int outputSize = endDate == null ? needed + 1 : needed;
             fetchAndSave(symbol, endDate, outputSize);
         }
