@@ -46,6 +46,13 @@ main {
     min-height: 1.2em;
 }
 
+.controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
 .controls {
     display: flex;
     align-items: center;
