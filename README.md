@@ -1,0 +1,41 @@
+# 📊 Sector Watch
+
+...
+
+## 🧬 Architecture
+* **Frontend:** HTML, CSS, JavaScript
+* **Backend:** Spring Boot 4.1.2
+
+## 🔧 Prerequisites
+* `JDK 25+`
+* `Maven 3.x`
+
+## 📐 Project Structure
+```
+sector-watch/
+└── src/
+    └── main/
+        ├── java/
+        │   └── com/
+        │       └── josef/
+        │           └── sectorwatch/
+        │               ├── controller/
+        │               │   └── Controller.java
+        │               ├── model/
+        │               │   ├── DailyClose.java
+        │               │   └── PriceRow.java
+        │               ├── repo/
+        │               │   └── DailyCloseRepository.java
+        │               ├── service/
+        │               │   └── Service.java
+        │               └── App.java
+        └── resources/
+            └── static/
+                ├── index.html
+                ├── script.js
+                └── style.css
+```
+
+## 🚀 Getting Started
+1. Run `App.java`
+2. Open **http://localhost:8080**
