@@ -20,14 +20,14 @@ sector-watch/
         │       └── josef/
         │           └── sectorwatch/
         │               ├── controller/
-        │               │   └── Controller.java
+        │               │   └── AppController.java
         │               ├── model/
         │               │   ├── DailyClose.java
         │               │   └── PriceRow.java
         │               ├── repo/
         │               │   └── DailyCloseRepository.java
         │               ├── service/
-        │               │   └── Service.java
+        │               │   └── AppService.java
         │               └── App.java
         └── resources/
             └── static/
