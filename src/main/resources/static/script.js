@@ -1,5 +1,6 @@
 const chartsContainer = document.getElementById("charts");
 const updateButton = document.getElementById("updateButton");
+const lastDateEl = document.getElementById("lastDate");
 
 const SECTORS = [
     {
@@ -128,6 +129,8 @@ function getOrCreateChart(sector) {
 }
 
 function render(data) {
+    let latestDate = null;
+
     SECTORS.forEach((sector) => {
         const { chart, series } = getOrCreateChart(sector);
         const candles = (data[sector.symbol] ?? []).map((c) => ({
@@ -137,16 +140,26 @@ function render(data) {
             low: Number(c.low),
             close: Number(c.close)
         }));
+        if (candles.length > 0) {
+            const symbolLatest = candles[candles.length - 1].time;
+            if (!latestDate || symbolLatest > latestDate) {
+                latestDate = symbolLatest;
+            }
+        }
         series.setData(candles);
         chart.timeScale().fitContent();
     });
+
+    lastDateEl.textContent = latestDate
+        ? `Last updated: ${latestDate}`
+        : "No data loaded yet";
 }
 
 async function request(url, method = "GET") {
     updateButton.disabled = true;
     const originalText = updateButton.textContent;
     if (method === "POST") {
-        updateButton.textContent = "Fetching...";
+        updateButton.textContent = "Updating...";
     }
 
     try {
