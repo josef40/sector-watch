@@ -46,6 +46,13 @@ main {
     min-height: 1.2em;
 }
 
+.sync-status {
+    font-size: 0.85rem;
+    color: var(--accent);
+    min-height: 1.2em;
+    text-align: center;
+}
+
 .controls {
     display: flex;
     align-items: center;

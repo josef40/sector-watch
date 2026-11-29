@@ -2,8 +2,10 @@ const descriptionsContainer = document.getElementById("descriptionsList");
 const chartsContainer = document.getElementById("charts");
 const updateButton = document.getElementById("updateButton");
 const lastDateEl = document.getElementById("lastDate");
+const syncStatusEl = document.getElementById("syncStatus");
 const candleCountSelect = document.getElementById("candleCount");
 const CANDLE_COUNT_STORAGE_KEY = "sectorWatch.candleCount";
+let cooldownTimer = null;
 
 const SECTORS = [
     {
@@ -206,24 +208,72 @@ function render(data) {
         : "No data loaded yet";
 }
 
-async function request(url, method = "GET") {
-    updateButton.disabled = true;
-    const originalText = updateButton.textContent;
-    if (method === "POST") {
-        updateButton.textContent = "Updating...";
+function clearCooldownTimer() {
+    if (cooldownTimer) {
+        clearInterval(cooldownTimer);
+        cooldownTimer = null;
     }
+}
+
+function showPendingReady(pendingCount) {
+    const noun = pendingCount === 1 ? "sector" : "sectors";
+    updateButton.disabled = false;
+    updateButton.textContent = `Update (${pendingCount} left)`;
+    syncStatusEl.textContent = `${pendingCount} ${noun} ready to pull — click Update.`;
+}
+
+function applySyncState(pendingCount = 0, retryAfterSeconds = 0) {
+    clearCooldownTimer();
+
+    if (pendingCount <= 0) {
+        updateButton.disabled = false;
+        updateButton.textContent = "Update";
+        syncStatusEl.textContent = "";
+        return;
+    }
+
+    if (retryAfterSeconds <= 0) {
+        showPendingReady(pendingCount);
+        return;
+    }
+
+    let remaining = retryAfterSeconds;
+    const loadedCount = SECTORS.length - pendingCount;
+    const updateCooldownUi = () => {
+        if (remaining <= 0) {
+            clearCooldownTimer();
+            showPendingReady(pendingCount);
+            return;
+        }
+        updateButton.disabled = true;
+        updateButton.textContent = `Update (${remaining}s)`;
+        syncStatusEl.textContent =
+            `${loadedCount}/${SECTORS.length} sectors loaded — ${pendingCount} remaining. Ready in ${remaining}s.`;
+        remaining -= 1;
+    };
+
+    updateCooldownUi();
+    cooldownTimer = setInterval(updateCooldownUi, 1000);
+}
+
+async function request(url, method = "GET") {
+    clearCooldownTimer();
+    updateButton.disabled = true;
+    updateButton.textContent = method === "POST" ? "Updating..." : "Loading...";
 
     try {
         const res = await fetch(url, { method });
         if (!res.ok) {
             throw new Error(`Request failed: ${res.status}`);
         }
-        render(await res.json());
+        const payload = await res.json();
+        render(payload.candles ?? {});
+        applySyncState(payload.pendingCount ?? 0, payload.retryAfterSeconds ?? 0);
     } catch (err) {
-        alert(err.message);
-    } finally {
         updateButton.disabled = false;
-        updateButton.textContent = originalText;
+        updateButton.textContent = "Update";
+        syncStatusEl.textContent = err.message;
+        alert(err.message);
     }
 }
 
