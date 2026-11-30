@@ -39,7 +39,7 @@ sector-watch/
 
 ## 🚀 Getting Started
 1. Create a PostgreSQL database called `sectorwatch` and get an API key from [Twelve Data](https://twelvedata.com).
-2. Create a `.env` file in root folder and add your credentials:
+2. Create a `.env` file in the root folder and add your credentials:
    ```env
    TWELVEDATA_API_KEY=your_api_key
    DB_USER=your_username
