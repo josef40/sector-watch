@@ -5,6 +5,7 @@ A Spring Boot app that tracks the daily price action of the 11 major sectors.
 ## 🧬 Architecture
 * **Frontend:** HTML, CSS, JavaScript
 * **Backend:** Spring Boot 4.1.2
+* **Database:** PostgreSQL
 
 ## 🔧 Prerequisites
 * `JDK 25+`
